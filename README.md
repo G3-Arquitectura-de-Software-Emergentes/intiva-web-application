@@ -47,4 +47,12 @@ The app talks to the Intiva API Gateway deployed on AWS (`https://intiva-g3.duck
 - **Vercel:** `vercel.json` rewrites `/api/*` to the gateway and sends every other route to `index.html`, so refreshing a page such as `/analytics` works.
 - **Local development:** `pnpm install` and `pnpm dev`. The Vite dev server proxies `/api` to the gateway (`API_PROXY_TARGET` overrides the target).
 
-Because the requests stay on the same origin, the browser does not send CORS preflight requests, which the gateway does not answer. No environment variable is required; `.env.example` lists the optional ones. If `VITE_API_BASE_URL` is set in Vercel, remove it or leave it empty, otherwise the app calls that URL directly.
+Because the requests stay on the same origin, the browser does not send CORS preflight requests, which the gateway does not answer. No environment variable is required; `.env.example` lists the optional development overrides. Production always uses `/api/v1`, even if an old `VITE_API_BASE_URL` or `VITE_API_PATH` remains in the Vercel dashboard. Remove those obsolete variables to keep the dashboard aligned with the code.
+
+### Release 2.1.0
+
+This release integrates Camila's `fix` branch through `develop` into `main`, preserving the existing web UI and connecting it to the AWS Gateway. Version metadata is available at `/version.json` after deployment. The web does not call Gemini directly or require its key.
+
+In Vercel, connect `G3-Arquitectura-de-Software-Emergentes/intiva-web-application`, use `main` as the production branch and the repository root as the root directory. Build settings are defined in `vercel.json`: Vite, `pnpm install --frozen-lockfile`, `pnpm build`, and `dist`. Redeploy after changing the repository connection or environment variables. Verify `/version.json`, a refreshed nested route, and `/api/v1/users/me` (401 without a session) before testing sign-in and the authenticated dashboard.
+
+Known backend limitations: marking a notification as read is local to the current page, and signing in with an unknown email can return 500 instead of 401. A production build alone does not verify dashboard data, report downloads, or family membership; those require an authenticated functional test against the deployed Gateway.
