@@ -11,7 +11,7 @@ import axios from 'axios'
  * @type {import('axios').AxiosInstance}
  */
 const http = axios.create({
-  baseURL: `${import.meta.env.VITE_API_BASE_URL}${import.meta.env.VITE_API_PATH}`,
+  baseURL: `${import.meta.env.VITE_API_BASE_URL ?? ''}${import.meta.env.VITE_API_PATH ?? '/api/v1'}`,
 })
 
 http.interceptors.request.use((config) => {
