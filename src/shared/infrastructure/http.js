@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { apiBaseUrl } from './api-config.js'
 
 /**
  * Configured Axios instance shared across all repositories.
@@ -6,12 +7,12 @@ import axios from 'axios'
  * Automatically injects the JWT Bearer token from localStorage on every
  * request, so repositories don't need to pass the token manually.
  *
- * Base URL is taken from the Vite env variables VITE_API_BASE_URL + VITE_API_PATH.
+ * Production uses the same-origin API proxy; development supports Vite overrides.
  *
  * @type {import('axios').AxiosInstance}
  */
 const http = axios.create({
-  baseURL: `${import.meta.env.VITE_API_BASE_URL}${import.meta.env.VITE_API_PATH}`,
+  baseURL: apiBaseUrl,
 })
 
 http.interceptors.request.use((config) => {

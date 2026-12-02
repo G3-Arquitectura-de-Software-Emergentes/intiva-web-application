@@ -42,6 +42,7 @@ coverage/
 # Build cache
 .vite/
 .cache/
+.vercel/
 
 # OS files
 Thumbs.db

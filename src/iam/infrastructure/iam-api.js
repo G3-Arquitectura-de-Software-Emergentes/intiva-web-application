@@ -1,8 +1,7 @@
 import { BaseApi } from '@/shared/infrastructure/base-api.js';
 import { BaseEndpoint } from '@/shared/infrastructure/base-endpoint.js';
 import { authInterceptor, authErrorHandler } from '@/shared/infrastructure/auth.interceptor.js';
-
-const signInEndpointPath = import.meta.env.VITE_SIGN_IN_PATH;
+import { signInEndpointPath } from '@/shared/infrastructure/api-config.js';
 
 /**
  * Infrastructure gateway for IAM (Identity & Access Management) bounded-context endpoints.
