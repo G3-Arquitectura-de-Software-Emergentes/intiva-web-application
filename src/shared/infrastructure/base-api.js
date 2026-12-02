@@ -2,9 +2,12 @@ import axios from 'axios';
 
 /**
  * Base URL for the Intiva API platform, read from environment variables.
+ * By default the app calls `/api/v1` on its own origin: Vercel (vercel.json) and the
+ * Vite dev server (vite.config.js) forward those requests to the API Gateway, so the
+ * browser never sends a cross-origin preflight.
  * @type {string}
  */
-const platformApi = `${import.meta.env.VITE_API_BASE_URL}${import.meta.env.VITE_API_PATH}`;
+const platformApi = `${import.meta.env.VITE_API_BASE_URL ?? ''}${import.meta.env.VITE_API_PATH ?? '/api/v1'}`;
 
 /**
  * Shared infrastructure base class that creates and exposes a pre-configured Axios instance.

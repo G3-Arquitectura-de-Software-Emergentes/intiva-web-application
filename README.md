@@ -40,3 +40,11 @@ The project includes basic documentation and is available in the `docs` folder. 
 
 - C4 Model Software Architecture Diagrams: includes context, container, and component level diagrams to provide an overview of the system architecture and its components.
 - Class Diagrams: it includes class diagrams to illustrate the structure of the codebase and the relationships between classes.
+## Running and Deployment
+
+The app talks to the Intiva API Gateway deployed on AWS (`https://intiva-g3.duckdns.org`). The browser always calls `/api/v1/...` on the app's own origin, and that path is forwarded to the gateway:
+
+- **Vercel:** `vercel.json` rewrites `/api/*` to the gateway and sends every other route to `index.html`, so refreshing a page such as `/analytics` works.
+- **Local development:** `pnpm install` and `pnpm dev`. The Vite dev server proxies `/api` to the gateway (`API_PROXY_TARGET` overrides the target).
+
+Because the requests stay on the same origin, the browser does not send CORS preflight requests, which the gateway does not answer. No environment variable is required; `.env.example` lists the optional ones. If `VITE_API_BASE_URL` is set in Vercel, remove it or leave it empty, otherwise the app calls that URL directly.
