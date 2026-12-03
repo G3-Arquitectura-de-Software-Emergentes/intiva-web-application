@@ -215,6 +215,9 @@ onUnmounted(() => {
                 @click="notifService.markAllRead()"
               >{{ t('header.markAllRead') }}</button>
             </div>
+            <p v-if="notifStore.error" class="panel-empty" role="alert">
+              {{ t('header.notificationUpdateError') }}
+            </p>
             <div v-if="isLoading" class="panel-empty">
               <i class="pi pi-spin pi-spinner"></i>
             </div>

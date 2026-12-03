@@ -48,7 +48,8 @@
     "noNotifications": "You're all caught up, no notifications.",
     "markAllRead": "Mark all as read",
     "calendar": "Calendar",
-    "help": "Help"
+    "help": "Help",
+    "notificationUpdateError": "A notification could not be updated. Please try again."
   },
   "dashboard": {
     "title": "Dashboard",
