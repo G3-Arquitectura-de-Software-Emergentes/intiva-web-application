@@ -110,7 +110,13 @@ export const useAuthStore = defineStore('auth', () => {
     } catch (error) {
       token.value = null
       user.value = null
-      if (error.message.startsWith('login.errors.')) {
+      familyId.value = null
+      localStorage.removeItem(TOKEN_KEY)
+      localStorage.removeItem(USER_KEY)
+      localStorage.removeItem(FAMILY_KEY)
+      if (error.response?.status === 401) {
+        errors.value.push(new Error('login.errors.invalidCredentials'))
+      } else if (error.message?.startsWith('login.errors.')) {
         errors.value.push(error)
       } else {
         errors.value.push(new Error('login.errors.serverError'))
