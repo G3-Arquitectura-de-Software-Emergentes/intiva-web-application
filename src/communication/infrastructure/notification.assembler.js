@@ -17,7 +17,7 @@ export class NotificationAssembler {
       id: resource.id ?? resource.notificationId,
       title: resource.title ?? resource.subject,
       message: resource.message ?? resource.body,
-      read: resource.read ?? resource.isRead ?? false,
+      read: resource.read ?? resource.isRead ?? (resource.status === 'READ'),
       createdAt: resource.createdAt ?? resource.createdDate,
     })
   }
@@ -49,7 +49,7 @@ export class NotificationAssembler {
    * @returns {Notification[]} Collection of mapped notification entities.
    */
   static toNotificationList(data) {
-    const items = Array.isArray(data) ? data : []
+    const items = Array.isArray(data) ? data : (data?.data ?? data?.notifications ?? data?.items ?? [])
     return items.map(item => NotificationAssembler.toEntityFromResource(item))
   }
 }
