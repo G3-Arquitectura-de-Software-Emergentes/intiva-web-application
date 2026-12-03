@@ -102,15 +102,21 @@ export const useNotificationStore = defineStore('notification', () => {
   }
 
   /**
-   * Marks a notification as read in local state.
-   * The API platform does not expose PATCH /notifications/{id}/read, so the change
-   * is not persisted and the notification shows as unread again after a reload.
+   * Persists read status before updating the local list.
+   * A failed request keeps the notification unread and exposes the error.
    * @param {string|number} notificationId - Notification identifier.
    * @returns {Promise<void>}
    */
   async function markRead(notificationId) {
     const item = notifications.value.find((n) => n.id === notificationId)
-    if (item) item.read = true
+    if (!item || item.read) return
+    error.value = null
+    try {
+      await communicationApi.markNotificationRead(notificationId)
+      item.read = true
+    } catch (err) {
+      error.value = err
+    }
   }
 
   /**

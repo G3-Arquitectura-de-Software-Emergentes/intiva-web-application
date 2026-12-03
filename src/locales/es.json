@@ -48,7 +48,8 @@
     "noNotifications": "Todo al día, sin notificaciones.",
     "markAllRead": "Marcar todo como leído",
     "calendar": "Calendario",
-    "help": "Ayuda"
+    "help": "Ayuda",
+    "notificationUpdateError": "No se pudo actualizar una notificación. Inténtalo de nuevo."
   },
   "dashboard": {
     "title": "Dashboard",
